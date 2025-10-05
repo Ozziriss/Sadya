@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sadya — Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header><h1>Sadya</h1><p>Ephemeral rooms • No registration</p></header>
+
+    <main>
+      <section id="joinSection" class="card">
+        <h2>Join or create a room</h2>
+        <label>Username<br><input id="username" maxlength="32" placeholder="Choose a name"></label>
+        <label>Choose avatar</label>
+        <div id="avatars" class="avatars"></div>
+
+        <label>Room name<br><input id="room" maxlength="64" placeholder="Room name (e.g. General)"></label>
+        <div class="row">
+          <label><input type="checkbox" id="privateChk"> Make room private (password)</label>
+          <input id="password" placeholder="Password (if private)" style="display:none;">
+        </div>
+        <label>Max users (creator only)<br><input id="maxUsers" type="number" min="1" max="200" placeholder="50"></label>
+        <div class="row">
+          <button id="joinBtn">Join Room</button>
+          <button id="listBtn">Rooms</button>
+        </div>
+        <div id="roomsList" class="roomslist"></div>
+      </section>
+
+      <section id="chatSection" class="card" style="display:none;">
+        <div class="chatHeader">
+          <h2 id="roomTitle">Room</h2>
+          <div class="controls">
+            <label class="soundToggle">Sounds <input type="checkbox" id="soundToggle" checked></label>
+            <button id="leaveBtn" class="danger">Leave</button>
+          </div>
+        </div>
+        <div class="mainArea">
+          <aside class="side">
+            <h3>Users</h3>
+            <div id="usersList" class="usersList"></div>
+            <h3>Room Controls</h3>
+            <div id="creatorControls" style="display:none">
+              <label>Max users<br><input id="creatorMax" type="number" min="1" max="200"></label>
+            </div>
+          </aside>
+          <section class="chatArea">
+            <div id="messages" class="messages"></div>
+            <form id="msgForm" class="msgForm">
+              <input id="msgInput" autocomplete="off" maxlength="1000" placeholder="Say something...">
+              <button>Send</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer><small>Sadya — ephemeral chatrooms</small></footer>
+  </div>
+
+  <audio id="sndJoin" src="sounds/join.mp3"></audio>
+  <audio id="sndLeave" src="sounds/leave.mp3"></audio>
+  <audio id="sndMsg" src="sounds/msg.mp3"></audio>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
